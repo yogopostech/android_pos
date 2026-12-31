@@ -412,6 +412,8 @@ class CartModel {
     this.variationOptions = const [],
     this.modifiers = const [],
     required this.discount,
+    this.updatedAt,
+    this.createdAt,
   });
 
   String id;
@@ -433,6 +435,8 @@ class CartModel {
   List<OptionModel> variationOptions;
   List<String> modifiers;
   Discount discount;
+  DateTime? createdAt;
+  DateTime? updatedAt;
 
   factory CartModel.fromJson(Map<String, dynamic> json) {
     return CartModel(
@@ -465,6 +469,12 @@ class CartModel {
       modifiers: json["modifiers"] == null
           ? []
           : List<String>.from(json["modifiers"]),
+      createdAt: json["createdAt"] == null
+          ? null
+          : DateTime.tryParse(json["createdAt"]),
+      updatedAt: json["updatedAt"] == null
+          ? null
+          : DateTime.tryParse(json["updatedAt"]),
     );
   }
 
@@ -486,6 +496,8 @@ class CartModel {
     "variationOptions": variationOptions.map((x) => x.toJson()).toList(),
     "modifiers": modifiers,
     "discount": discount.toJson(),
+    "createdAt": createdAt?.toIso8601String(),
+    "updatedAt": updatedAt?.toIso8601String(),
   };
 
   CartModel copyWith({
@@ -512,6 +524,8 @@ class CartModel {
     Discount? discount,
     List<OptionModel>? variationOptions,
     List<String>? modifiers,
+    DateTime? createdAt,
+    DateTime? updatedAt,
   }) {
     return CartModel(
       id: id ?? this.id,
@@ -532,6 +546,8 @@ class CartModel {
       modifiers: modifiers ?? this.modifiers,
       discount: discount ?? this.discount,
       printers: printers ?? this.printers,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
     );
   }
 }

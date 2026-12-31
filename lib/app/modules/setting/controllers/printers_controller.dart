@@ -1,11 +1,8 @@
 import 'package:dropdown_textfield/dropdown_textfield.dart';
 import 'package:flutter/material.dart';
-import 'package:yogo_pos/app/modules/setting/repo/printers_repo.dart';
 import 'package:yogo_pos/app/services/base/preferences.dart';
 import 'package:get/get.dart';
-import 'package:yogo_pos/app/services/controller/config_controller.dart';
-import 'package:yogo_pos/app/services/models/printer_model.dart';
-import 'package:yogo_pos/app/widgets/popup_dialogs.dart';
+
 
 class PrintersController extends GetxController {
   static PrintersController get to => Get.find();
@@ -31,22 +28,26 @@ class PrintersController extends GetxController {
   // Paper Width
   RxString selectedPaperWidth = Preferences.paperWidth.obs;
   List<String> paperWidth = ["80mm", "60mm"];
+  /// The printers page now uses a plain text field for the IP, so the value
+  /// arrives as a String. The dropdown form is kept for older callers.
+  static String _asPrinterValue(dynamic value) {
+    if (value == null) return '';
+    if (value is DropDownValueModel) return value.name.trim();
+    return value.toString().trim();
+  }
+
   void onChangeKitchenPrinter(dynamic value) {
-    if (value != null) {
-      if (value is DropDownValueModel) {
-        Preferences.kitchenPrinter = value.name;
-        kitchenPrinter.value = value.name;
-      }
-    }
+    final printer = _asPrinterValue(value);
+    if (printer == kitchenPrinter.value) return;
+    Preferences.kitchenPrinter = printer;
+    kitchenPrinter.value = printer;
   }
 
   void onChangeCounterPrinter(dynamic value) {
-    if (value != null) {
-      if (value is DropDownValueModel) {
-        Preferences.counterPrinter = value.name;
-        counterPrinter.value = value.name;
-      }
-    }
+    final printer = _asPrinterValue(value);
+    if (printer == counterPrinter.value) return;
+    Preferences.counterPrinter = printer;
+    counterPrinter.value = printer;
   }
 
   void onChangePaperWidth(dynamic value) {

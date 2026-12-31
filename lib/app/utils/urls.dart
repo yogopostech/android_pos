@@ -1,26 +1,51 @@
 class URLS {
   URLS._();
   // ***** Base URL
-  //   static String baseURL = 'https://qa.yogoeats.com/api/v1'; //for QA server
-  // static String baseURL =
-  // 'https://yogo-pos-mongoose-1.vercel.app/api/v1'; // nabil
-  // static String baseURL = 'https://test.yogoeats.com/api/v1'; // aws test server
 
-  // static String baseURL = 'https://5577.yogoeats.com/api/v1'; //for Line 1
-  // static String baseURL =
-  //     'https://squelchily-phylic-tamala.ngrok-free.dev/api/v1'; //for  ngrok
-  // static String baseURL = 'https://yogopos.onrender.com/api/v1'; //for   Y2
+  // QA Server
+  // static String baseURL = 'https://qa.yogoeats.com/api/v1';
 
-  // static String baseURL = 'https://l1.yogoeats.com/api/v1'; //for new Line 1
-  // static String baseURL = 'https://l2.yogoeats.com/api/v1'; //for new Line 2
-  // static String baseURL = 'http://localhost:7000/api/v1'; //for new local host
-  // static String baseURL = 'https://qa.yogoeats.com/api/v1'; //for new QA server
+  // Nabil
+  // static String baseURL = 'https://yogo-pos-mongoose-1.vercel.app/api/v1';
 
-  // static String baseURL = 'https://c1.yogoeats.com/api/v1'; //For Line c1
-  //   static String baseURL = 'https://server2.yogoeats.com/api/v1';//For Line 2
-  static String baseURL =
-      'https://yogopos-backend-1.onrender.com/api/v1'; //For Yogo Server Y1
-  // static String baseURL = 'https://v3.yogoeats.com/api/v1'; //For new Line 3
+  // AWS Test Server
+  // static String baseURL = 'https://test.yogoeats.com/api/v1';
+
+  // Line 1
+  // static String baseURL = 'https://5577.yogoeats.com/api/v1';
+
+  // Ngrok
+  // static String baseURL = 'https://squelchily-phylic-tamala.ngrok-free.dev/api/v1';
+
+  // Test Server
+  // static String baseURL = 'https://yogopos.onrender.com/api/v1';
+
+  // Y2
+  static String baseURL = 'https://y2-dmsf.onrender.com/api/v1';
+
+  // New Line 1
+  // static String baseURL = 'https://l1.yogoeats.com/api/v1';
+
+  // New Line 2
+  // static String baseURL = 'https://l2.yogoeats.com/api/v1';
+
+  // Local Host
+  // static String baseURL = 'http://localhost:7000/api/v1';
+
+  // New QA Server
+  // static String baseURL = 'https://qa.yogoeats.com/api/v1';
+
+  // Line C1
+  // static String baseURL = 'https://c1.yogoeats.com/api/v1';
+
+  // Line 2
+  // static String baseURL = 'https://server2.yogoeats.com/api/v1';
+
+  // Yogo Server Y1
+  // static String baseURL = 'https://yogopos-backend-1.onrender.com/api/v1';
+
+  // New Line 3
+  // static String baseURL = 'https://v3.yogoeats.com/api/v1';
 
   //** end popint **
   static String login = '$baseURL/restaurants';
