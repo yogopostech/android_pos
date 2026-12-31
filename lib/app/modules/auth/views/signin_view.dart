@@ -88,39 +88,41 @@ class _SigninViewState extends State<SigninView> {
                                     ),
                                     SizedBox(height: 6.r),
                                     Text.rich(
-                                        TextSpan(
-                                            text: controller
-                                                .emailControlller.text,
-                                            children: [
-                                              TextSpan(
-                                                recognizer:
-                                                    TapGestureRecognizer()
-                                                      ..onTap = () {
-                                                        Future.delayed(
-                                                            const Duration(
-                                                                milliseconds:
-                                                                    500), () {
-                                                          // ignore: use_build_context_synchronously
-                                                          FocusScope.of(context)
-                                                              .requestFocus(
-                                                                  controller
-                                                                      .emailFocusNode);
-                                                        });
+                                      TextSpan(
+                                        text: controller.emailControlller.text,
+                                        children: [
+                                          TextSpan(
+                                            recognizer: TapGestureRecognizer()
+                                              ..onTap = () {
+                                                Future.delayed(
+                                                  const Duration(
+                                                    milliseconds: 500,
+                                                  ),
+                                                  () {
+                                                    // ignore: use_build_context_synchronously
+                                                    FocusScope.of(
+                                                      context,
+                                                    ).requestFocus(
+                                                      controller.emailFocusNode,
+                                                    );
+                                                  },
+                                                );
 
-                                                        BaseController.to
-                                                            .playTapSound();
-                                                        controller.isEmailPage
-                                                            .value = true;
-                                                      },
-                                                text: " Change",
-                                                style: theme
-                                                    .textTheme.labelLarge
-                                                    ?.copyWith(
-                                                        color: StaticColors
-                                                            .blueColor),
-                                              )
-                                            ]),
-                                        style: theme.textTheme.labelLarge),
+                                                BaseController.to
+                                                    .playTapSound();
+                                                controller.isEmailPage.value =
+                                                    true;
+                                              },
+                                            text: " Change",
+                                            style: theme.textTheme.labelLarge
+                                                ?.copyWith(
+                                                  color: StaticColors.blueColor,
+                                                ),
+                                          ),
+                                        ],
+                                      ),
+                                      style: theme.textTheme.labelLarge,
+                                    ),
                                     SizedBox(height: 16.r),
                                     Obx(() {
                                       return CustomTextField(
@@ -129,8 +131,10 @@ class _SigninViewState extends State<SigninView> {
                                         controller:
                                             controller.passwordControlller,
                                         label: const Text("Password"),
-                                        allowRegex: CommonRegexPatterns
-                                            .pinCodeWithLength(15),
+                                        allowRegex:
+                                            CommonRegexPatterns.pinCodeWithLength(
+                                              15,
+                                            ),
                                         obscureText:
                                             controller.isPassHide.value,
                                         focusNode: controller.passFocusNode,
@@ -141,10 +145,10 @@ class _SigninViewState extends State<SigninView> {
                                                 !controller.isPassHide.value;
                                           },
                                           child: Icon(
-                                              controller.isPassHide.value ==
-                                                      true
-                                                  ? Icons.visibility
-                                                  : Icons.visibility_off),
+                                            controller.isPassHide.value == true
+                                                ? Icons.visibility
+                                                : Icons.visibility_off,
+                                          ),
                                         ),
                                         validator: (value) {
                                           if (controller.isEmailPage.value ==
@@ -159,7 +163,9 @@ class _SigninViewState extends State<SigninView> {
                                           return null;
                                         },
                                         padding: EdgeInsets.symmetric(
-                                            horizontal: 12.r, vertical: 19.r),
+                                          horizontal: 12.r,
+                                          vertical: 19.r,
+                                        ),
                                         onFieldSubmitted: (value) {
                                           // login process
                                           if (Get.isDialogOpen == true) {
@@ -181,43 +187,55 @@ class _SigninViewState extends State<SigninView> {
                                     ),
                                     SizedBox(height: 16.r),
                                     GetBuilder<SignInController>(
-                                        builder: (controller) {
-                                      return CustomTextField(
-                                        initOpenKeyboard: true,
-                                        keyboardType: KeyboardType.alphaNumeric,
-                                        controller: controller.emailControlller,
-                                        focusNode: controller.emailFocusNode,
-                                        allowRegex: CommonRegexPatterns
-                                            .emailCharsWithLength(50),
-                                        label: const Text("Enter your email"),
-                                        validator: (value) {
-                                          if (value == null || value.isEmpty) {
-                                            return 'Enter an email address ';
-                                          } else if (!RegExp(MyRegExp.email)
-                                              .hasMatch(value)) {
-                                            return "Enter an valid  email address or phone number.";
-                                          }
-                                          return null;
-                                        },
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal: 12.r, vertical: 19.r),
-                                        onFieldSubmitted: (value) {
-                                          //if have dialog then close it
-                                          if (Get.isDialogOpen == true) {
-                                            Get.back();
-                                          }
-                                          Future.delayed(
+                                      builder: (controller) {
+                                        return CustomTextField(
+                                          initOpenKeyboard: true,
+                                          keyboardType:
+                                              KeyboardType.alphaNumeric,
+                                          controller:
+                                              controller.emailControlller,
+                                          focusNode: controller.emailFocusNode,
+                                          allowRegex:
+                                              CommonRegexPatterns.emailCharsWithLength(
+                                                50,
+                                              ),
+                                          label: const Text("Enter your email"),
+                                          validator: (value) {
+                                            if (value == null ||
+                                                value.isEmpty) {
+                                              return 'Enter an email address ';
+                                            } else if (!RegExp(
+                                              MyRegExp.email,
+                                            ).hasMatch(value)) {
+                                              return "Enter an valid  email address or phone number.";
+                                            }
+                                            return null;
+                                          },
+                                          padding: EdgeInsets.symmetric(
+                                            horizontal: 12.r,
+                                            vertical: 19.r,
+                                          ),
+                                          onFieldSubmitted: (value) {
+                                            //if have dialog then close it
+                                            if (Get.isDialogOpen == true) {
+                                              Get.back();
+                                            }
+                                            Future.delayed(
                                               const Duration(milliseconds: 500),
                                               () {
-                                            FocusScope.of(Get.context!)
-                                                .requestFocus(
-                                                    controller.passFocusNode);
-                                          });
-                                          controller.isEmailPage.value = false;
-                                        },
-                                        
-                                      );
-                                    }),
+                                                FocusScope.of(
+                                                  Get.context!,
+                                                ).requestFocus(
+                                                  controller.passFocusNode,
+                                                );
+                                              },
+                                            );
+                                            controller.isEmailPage.value =
+                                                false;
+                                          },
+                                        );
+                                      },
+                                    ),
                                   ],
                                 ),
                               );
@@ -229,11 +247,14 @@ class _SigninViewState extends State<SigninView> {
                               if (controller.formKey.currentState!.validate()) {
                                 if (controller.isEmailPage.value) {
                                   Future.delayed(
-                                      const Duration(milliseconds: 500), () {
-                                    // ignore: use_build_context_synchronously
-                                    FocusScope.of(context)
-                                        .requestFocus(controller.passFocusNode);
-                                  });
+                                    const Duration(milliseconds: 500),
+                                    () {
+                                      // ignore: use_build_context_synchronously
+                                      FocusScope.of(
+                                        context,
+                                      ).requestFocus(controller.passFocusNode);
+                                    },
+                                  );
 
                                   controller.isEmailPage.value = false;
                                   // controller.update();
@@ -244,6 +265,11 @@ class _SigninViewState extends State<SigninView> {
                               }
                             },
                             text: "Next",
+                            height: 60.r,
+                            width: 110.r,
+                            textMaxSize: 22.sp,
+                            textMinSize: 22.sp,
+                            fontWeight: FontWeight.bold,
                             textColor: Colors.white,
                             color: StaticColors.blueColor,
                             borderRadius: 4.r,
@@ -252,7 +278,7 @@ class _SigninViewState extends State<SigninView> {
                         ],
                       ),
                     ),
-                  )
+                  ),
                 ],
               ),
             ),

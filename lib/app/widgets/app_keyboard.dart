@@ -1,5 +1,8 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:yogo_pos/config/screen_config.dart';
 
 // ====================================================================
 // CUSTOM KEYBOARD PACKAGE - COMPLETE VERSION (DIALOG-BASED)
@@ -145,11 +148,29 @@ enum KeyboardType {
 //   }
 // }
 
+/// Keyboard ke aro boro/choto korte chaile shudhu eta change korun
+/// (1.0 = screen er sathe proportional, 1.1 = 10% boro).
+const double kKeyboardExtraScale = 1.0;
+
 class AppKeyboard {
   static TextEditingController? _activeController;
   static FocusNode? _activeFocusNode;
   static RegExp? _allowRegex;
   static VoidCallback? _onChangeListener; // ✅ নতুন
+
+  /// Keyboard er sob size (key, text, icon, gap) ei factor diye scale hoy.
+  /// Design size (1280x720) ba tar choto screen e 1.0 (ager size),
+  /// Full HD (1920x1080) e ~1.5. Screen er width er baire jabe na.
+  static double _scaleFor(BuildContext context, double baseWidth) {
+    final size = MediaQuery.sizeOf(context);
+    final double screenScale = math.min(
+      size.width / kDesignSize.width,
+      size.height / kDesignSize.height,
+    );
+    final double wanted = math.max(1.0, screenScale) * kKeyboardExtraScale;
+    final double maxFit = (size.width - 24) / baseWidth;
+    return math.max(1.0, math.min(wanted, maxFit));
+  }
 
   static int _cardMaxDigits = 19;
   static int _cardGroupSize = 4;
@@ -169,6 +190,17 @@ class AppKeyboard {
     int cardGroupSize = 4,
     String cardSeparator = '-',
   }) async {
+    final double baseWidth =
+        keyboardType == KeyboardType.numeric ||
+            keyboardType == KeyboardType.numericWithDot ||
+            keyboardType == KeyboardType.decimalFormatted ||
+            keyboardType == KeyboardType.cardNumberFormatted
+        ? 400.0
+        : keyboardType == KeyboardType.alphabets
+        ? 790.0
+        : 970.0;
+    final double scale = _scaleFor(context, baseWidth);
+
     FocusNode? previousFocusNode;
     await Future.delayed(const Duration(milliseconds: 30), () {
       previousFocusNode = FocusManager.instance.primaryFocus;
@@ -200,15 +232,7 @@ class AppKeyboard {
       _activeController!.addListener(_onChangeListener!);
     }
 
-    final keyboardWidth =
-        keyboardType == KeyboardType.numeric ||
-            keyboardType == KeyboardType.numericWithDot ||
-            keyboardType == KeyboardType.decimalFormatted ||
-            keyboardType == KeyboardType.cardNumberFormatted
-        ? 400.0
-        : keyboardType == KeyboardType.alphabets
-        ? 790.0
-        : 970.0;
+    final keyboardWidth = baseWidth * scale;
 
     _isShowing = true;
 
@@ -219,7 +243,7 @@ class AppKeyboard {
           Align(
             alignment: Alignment.bottomCenter,
             child: Padding(
-              padding: const EdgeInsets.only(bottom: 50),
+              padding: EdgeInsets.only(bottom: 50 * scale),
               child: Material(
                 type: MaterialType.transparency,
                 child: SizedBox(
@@ -228,6 +252,7 @@ class AppKeyboard {
                     controller: _activeController!,
                     focusNode: _activeFocusNode!,
                     keyboardType: keyboardType,
+                    scale: scale,
                     onClose: close,
                     allowRegex: _allowRegex,
                     cardMaxDigits: _cardMaxDigits,
@@ -290,6 +315,9 @@ class CustomKeyboardWidget extends StatefulWidget {
   final int cardGroupSize;
   final String cardSeparator;
 
+  /// Sob dimension er multiplier (1.0 = original size).
+  final double scale;
+
   const CustomKeyboardWidget({
     super.key,
     required this.controller,
@@ -300,6 +328,7 @@ class CustomKeyboardWidget extends StatefulWidget {
     required this.cardMaxDigits,
     this.cardGroupSize = 4,
     this.cardSeparator = '-',
+    this.scale = 1.0,
   });
 
   @override
@@ -311,6 +340,8 @@ class _CustomKeyboardWidgetState extends State<CustomKeyboardWidget> {
   late List<List<String>> _keyboardLayout;
   bool _isDeleting = false;
   final int _maxDigits = 6; // Maximum digits for decimalFormatted
+
+  double get _s => widget.scale;
 
   // ================================================================
   // Cursor Stability Listener
@@ -637,16 +668,16 @@ class _CustomKeyboardWidgetState extends State<CustomKeyboardWidget> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    const double keyHeight = 70;
-    const double keyGap = 10;
+    final double keyHeight = 70 * _s;
+    final double keyGap = 10 * _s;
     // Compact size for alphabets / alphaNumeric (8–10" tablets)
-    const double alphaKeyHeight = 56;
-    const double alphaKeyGap = 8;
+    final double alphaKeyHeight = 56 * _s;
+    final double alphaKeyGap = 8 * _s;
     final bool isAlphaKeyboard =
         widget.keyboardType == KeyboardType.alphabets ||
         widget.keyboardType == KeyboardType.alphaNumeric;
-    final double horizontalPadding = isAlphaKeyboard ? 12 : 20;
-    final double verticalPadding = isAlphaKeyboard ? 12 : 20;
+    final double horizontalPadding = (isAlphaKeyboard ? 12 : 20) * _s;
+    final double verticalPadding = (isAlphaKeyboard ? 12 : 20) * _s;
 
     return Material(
       elevation: 10,
@@ -684,7 +715,7 @@ class _CustomKeyboardWidgetState extends State<CustomKeyboardWidget> {
   // Build Alphabets Layout
   // ================================================================
   Widget _buildAlphabetsLayout(double keyHeight, double gap) {
-    const double keyWidth = 68;
+    final double keyWidth = 68 * _s;
     const double wideKeyFactor = 1.3;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
@@ -801,8 +832,8 @@ class _CustomKeyboardWidgetState extends State<CustomKeyboardWidget> {
   // Build AlphaNumeric Layout with Divider
   // ================================================================
   Widget _buildAlphaNumericLayoutWithDivider(double keyHeight, double gap) {
-    const double keyWidth = 60;
-    const double numKeyWidth = 76;
+    final double keyWidth = 60 * _s;
+    final double numKeyWidth = 76 * _s;
     const double wideKeyFactor = 1.3;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
@@ -937,7 +968,7 @@ class _CustomKeyboardWidgetState extends State<CustomKeyboardWidget> {
           // Vertical Divider
           Container(
             width: 2,
-            margin: const EdgeInsets.symmetric(horizontal: 8),
+            margin: EdgeInsets.symmetric(horizontal: 8 * _s),
             decoration: BoxDecoration(
               color: Colors.transparent,
               borderRadius: BorderRadius.circular(2),
@@ -1079,7 +1110,7 @@ class _CustomKeyboardWidgetState extends State<CustomKeyboardWidget> {
   // Build Numeric Layout
   // ================================================================
   Widget _buildNumericLayout(double keyHeight, double gap) {
-    const double numKeyWidth = 110;
+    final double numKeyWidth = 110 * _s;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     // For formatted keyboards (decimal and card)
@@ -1092,7 +1123,7 @@ class _CustomKeyboardWidgetState extends State<CustomKeyboardWidget> {
           children: [
             for (var row in _keyboardLayout.sublist(0, 3))
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6.0),
+                padding: EdgeInsets.symmetric(vertical: 6.0 * _s),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -1126,7 +1157,7 @@ class _CustomKeyboardWidgetState extends State<CustomKeyboardWidget> {
                 ),
               ),
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 6.0),
+              padding: EdgeInsets.symmetric(vertical: 6.0 * _s),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -1156,13 +1187,13 @@ class _CustomKeyboardWidgetState extends State<CustomKeyboardWidget> {
 
     // Standard numeric layout
     return SizedBox(
-      width: 500,
+      width: 500 * _s,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           for (var row in _keyboardLayout.sublist(0, 3))
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 6.0),
+              padding: EdgeInsets.symmetric(vertical: 6.0 * _s),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -1196,7 +1227,7 @@ class _CustomKeyboardWidgetState extends State<CustomKeyboardWidget> {
               ),
             ),
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 6.0),
+            padding: EdgeInsets.symmetric(vertical: 6.0 * _s),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [

@@ -20,7 +20,6 @@ $ErrorActionPreference = 'Stop'
 $ProjectRoot = $PSScriptRoot
 $ApkSource   = Join-Path $ProjectRoot 'build\app\outputs\flutter-apk\app-release.apk'
 $OutputDir   = Join-Path $ProjectRoot 'installer\android'
-$DropboxRoot = 'C:\Users\Zubair\Dropbox\YOGO- A1\Zee\APP\Android'
 
 # ---------- Date (e.g. SEP_24) - always English month ----------
 $En      = [System.Globalization.CultureInfo]::GetCultureInfo('en-US')
@@ -31,7 +30,7 @@ $Version = (Select-String -Path (Join-Path $ProjectRoot 'pubspec.yaml') -Pattern
 
 $OutName = "ANDROID-YOGOPOS-$Label-$DateTag-$Version".ToUpper() + '.apk'
 
-function Step($n, $msg) { Write-Host "`n[$n/6] $msg" -ForegroundColor Cyan }
+function Step($n, $msg) { Write-Host "`n[$n/5] $msg" -ForegroundColor Cyan }
 function Run($cmd) {
     Invoke-Expression $cmd
     if ($LASTEXITCODE -ne 0) { throw "Failed: $cmd" }
@@ -70,16 +69,6 @@ try {
     $Apk = Join-Path $OutputDir $OutName
     Copy-Item $ApkSource $Apk -Force
     Write-Host "   $Apk"
-
-    # 6. Copy APK to Dropbox\Android\<DATE>
-    Step 6 "Copying to Dropbox\Android\$DateTag"
-    $DropDir = Join-Path $DropboxRoot $DateTag
-    if (-not (Test-Path $DropDir)) {
-        New-Item -ItemType Directory -Path $DropDir | Out-Null
-        Write-Host "   created folder $DropDir"
-    }
-    Copy-Item $Apk $DropDir -Force
-    Write-Host "   copied to $DropDir"
 }
 finally {
     Pop-Location

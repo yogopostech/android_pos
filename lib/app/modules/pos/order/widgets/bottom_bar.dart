@@ -45,21 +45,21 @@ class BottomBar extends GetView<PosController> {
                   scrollDirection: Axis.horizontal,
                   child: Row(
                     children: [
-                      Visibility(
-                        visible: kDebugMode,
-                        child: PrimaryBtn(
-                          width: 90,
-                          height: 80,
-                          textColor: Colors.white,
-                          color: StaticColors.blueColor,
-                          onPressed: () async {
-                            debugPrint(
-                              "counterPrinter:${Preferences.counterPrinter} and kitchenPrinter:${Preferences.kitchenPrinter}",
-                            );
-                          },
-                          text: "Check printers ip ".toUpperCase(),
-                        ).marginOnly(right: 10),
-                      ),
+                      // Visibility(
+                      //   visible: kDebugMode,
+                      //   child: PrimaryBtn(
+                      //     width: 90,
+                      //     height: 80,
+                      //     textColor: Colors.white,
+                      //     color: StaticColors.blueColor,
+                      //     onPressed: () async {
+                      //       debugPrint(
+                      //         "counterPrinter:${Preferences.counterPrinter} and kitchenPrinter:${Preferences.kitchenPrinter}",
+                      //       );
+                      //     },
+                      //     text: "Check printers ip ".toUpperCase(),
+                      //   ).marginOnly(right: 10),
+                      // ),
                       // Visibility(
                       //   // visible: kDebugMode,
                       //   child: PrimaryBtn(
@@ -143,13 +143,19 @@ class BottomBar extends GetView<PosController> {
                             isUpdateView: false,
                           );
                         },
+                        textMaxSize: 25.sp,
+                        textMinSize: 20.sp,
                         text: "Delete".toUpperCase(),
+                        fontWeight: FontWeight.bold,
                       ).marginOnly(right: 10.r),
                       Visibility(
                         visible: !controller.isUpdateView,
                         child: PrimaryBtn(
                           width: 90.r,
                           height: 80.rMin(kMinTouch),
+                          textMaxSize: 25.sp,
+                          textMinSize: 20.sp,
+                          fontWeight: FontWeight.bold,
                           textColor: Colors.white,
                           color: StaticColors.blueColor,
                           padding: EdgeInsets.symmetric(horizontal: 4.r),
@@ -184,8 +190,8 @@ class BottomBar extends GetView<PosController> {
                         child: PrimaryBtn(
                           width: 90.r,
                           height: 80.rMin(kMinTouch),
-                          textMaxSize: 25.sp.roundToDouble(),
-                          textMinSize: 20.sp.roundToDouble(),
+                          textMaxSize: 35.sp.roundToDouble(),
+                          textMinSize: 30.sp.roundToDouble(),
                           textColor: Colors.white,
                           color: StaticColors.blueColor,
                           onPressed: () {
@@ -286,6 +292,9 @@ class BottomBar extends GetView<PosController> {
                       PrimaryBtn(
                         width: 110.r,
                         height: 80.rMin(kMinTouch),
+                        textMaxSize: 25.sp,
+                        textMinSize: 20.sp,
+                        fontWeight: FontWeight.bold,
                         padding: EdgeInsets.symmetric(horizontal: 4.r),
                         maxLines: 1,
                         textColor: Colors.white,

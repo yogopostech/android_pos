@@ -138,6 +138,8 @@ class TopMenu extends GetView<PosController> {
                                   const SizedBox(width: 18),
                                   PrimaryBtn(
                                     width: 100,
+                                    height: 48,
+                                    padding: EdgeInsets.zero,
                                     onPressed: () async {
                                       PopupDialog.customDialog2(
                                         barrierDismissible: false,
@@ -162,6 +164,7 @@ class TopMenu extends GetView<PosController> {
                         const SizedBox(width: 18),
                         PrimaryBtn(
                           width: 100,
+                          height: 48,
                           onPressed: () async {
                             AuthController.to.isShowSplashScreen.value = false;
                             Get.offAndToNamed(Routes.AUTH);
@@ -174,6 +177,7 @@ class TopMenu extends GetView<PosController> {
                             Get.delete<PosController>(force: true);
                             BaseController.to.employeeData = null;
                           },
+                          padding: EdgeInsets.zero,
                           text: 'Logout'.toUpperCase(),
                           textColor: Colors.white,
                           color: StaticColors.blueColor,
