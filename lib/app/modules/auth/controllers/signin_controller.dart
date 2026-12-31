@@ -63,7 +63,7 @@ class SignInController extends GetxController {
     if (kDebugMode) {
       // for testing purpose only
       emailControlller.text = "admin@yogopos.com";
-      passwordControlller.text = "94901311";
+      passwordControlller.text = "64767416";
 
       // emailControlller.text = "artisanpizzaltd@gmail.com"; // 1234
       // passwordControlller.text = "64767416";
